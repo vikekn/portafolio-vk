@@ -258,6 +258,69 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 
+document.addEventListener("DOMContentLoaded", function () {
+    const trigger = document.getElementById("lain-trigger");
+    if (!trigger) return;
+
+    const overlay = document.getElementById("lain-apparition");
+    const image = overlay.querySelector("img");
+    let touchOrigin = null;
+    let deliberateTap = true;
+    let showing = false;
+
+    async function showLain() {
+        if (showing) return;
+        showing = true;
+
+        try {
+            await image.decode();
+            overlay.hidden = false;
+            const animation = overlay.animate([
+                { opacity: 0 },
+                { opacity: 1, offset: 0.08 },
+                { opacity: 1, offset: 0.9 },
+                { opacity: 0 }
+            ], { duration: 5000, easing: "ease-in-out" });
+            await animation.finished;
+        } catch (error) {
+            if (error.name !== "AbortError") {
+                console.error("No se pudo mostrar el GIF de Lain", error);
+            }
+        } finally {
+            overlay.hidden = true;
+            showing = false;
+        }
+    }
+
+    trigger.addEventListener("pointerdown", function (event) {
+        touchOrigin = null;
+        deliberateTap = event.isPrimary;
+        if (event.isPrimary && event.pointerType === "touch") {
+            touchOrigin = { x: event.clientX, y: event.clientY, time: performance.now() };
+        }
+    });
+
+    trigger.addEventListener("pointermove", function (event) {
+        if (touchOrigin && Math.hypot(event.clientX - touchOrigin.x, event.clientY - touchOrigin.y) > 8) {
+            deliberateTap = false;
+        }
+    });
+
+    trigger.addEventListener("pointercancel", function () {
+        touchOrigin = null;
+        deliberateTap = false;
+    });
+
+    trigger.addEventListener("click", function (event) {
+        if (event.detail !== 0) {
+            if (!deliberateTap) return;
+            if (touchOrigin && performance.now() - touchOrigin.time > 500) return;
+        }
+        touchOrigin = null;
+        showLain();
+    });
+});
+
 //nav activo
 // Obtener todos los enlaces de navegación
 const enlaces = document.querySelectorAll(".contenedor-header .navegacion a");

@@ -115,6 +115,10 @@ body {
 
 }
 
+.contenedor-header .logo:hover a {
+    animation: vibrar 0.1s linear 10;
+}
+
 @media only screen and (max-width: 968px) {
     .contenedor-header .logo {
         padding-left: 0;
@@ -123,6 +127,7 @@ body {
 }
 
 .contenedor-header .logo a {
+    display: inline-block;
     font-family: 'Righteous';
     font-size: 36px;
     color: #ffffff;
@@ -257,6 +262,7 @@ body {
 /* SECCION I N I C I O */
 
 .inicio {
+    position: relative;
     background: linear-gradient(to top, rgba(30, 35, 38, .8), rgba(30, 35, 38, 1)), url('../img/fondo2.webp');
     background-size: cover;
     height: 140vh;
@@ -268,6 +274,70 @@ body {
     margin: auto;
     gap: 15rem;
 
+}
+
+.lain-trigger {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    width: 96px;
+    height: 96px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: default;
+    touch-action: manipulation;
+    user-select: none;
+}
+
+.lain-trigger:focus-visible {
+    outline: 1px solid #00ffee;
+    outline-offset: -4px;
+}
+
+@media (pointer: coarse) {
+    .lain-trigger {
+        right: 16px;
+        bottom: 16px;
+        width: 44px;
+        height: 44px;
+    }
+}
+
+.lain-apparition {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background-color: #030606;
+    cursor: default;
+}
+
+.lain-apparition img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: contrast(1.1) brightness(0.8);
+}
+
+.lain-apparition::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        transparent 0 2px,
+        rgba(0, 0, 0, 0.18) 2px 4px
+    );
+    box-shadow: inset 0 0 12vw #000;
+}
+
+@media (max-aspect-ratio: 1 / 1) {
+    .lain-apparition img {
+        object-fit: contain;
+    }
 }
 
 #contenido-glitch {
@@ -2284,40 +2354,6 @@ footer .arriba {
     color: #FF6600;
 
 }
-
-.animacion-hoverme::before {
-    transform: scaleX(0);
-    transform-origin: bottom right;
-    
-}
-
-.animacion-hoverme:hover::before {
-    transform: scaleX(1);
-    transform-origin: bottom left;
-}
-
-.animacion-hoverme::before {
-    content: " ";
-    display: block;
-    position: absolute;
-    margin-left: -1rem;
-    margin-right: -1rem;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    inset: 0 0 0 0;
-    background: #2c3134;
-    z-index: -1;
-    transition: transform .3s ease;
-}
-
-.animacion-hoverme {
-    position: relative;
-    font-size: 5rem;
-}
-
-
 
 :root {
     --neon-text-color: #f40;
