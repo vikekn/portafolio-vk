@@ -95,17 +95,41 @@ window.onload = function () {
 //     navegacion.classList.toggle("mostrar");
 // }
 
-//modal
-// function modal() {
-//     var images = document.querySelectorAll(".img-clickable");
-//     images.forEach(function (image) {
-//         image.addEventListener("click", function () {
-//             var imageUrl = this.getAttribute("src");
-//             var modalImage = document.getElementById("modal-image");
-//             modalImage.setAttribute("src", imageUrl);
-//         });
-//     });
-// }
+document.addEventListener("DOMContentLoaded", function () {
+    const modal = document.getElementById("exampleModal");
+    if (!modal) return;
+
+    const imagen = document.getElementById("modal-image");
+    const area = document.getElementById("certificado-area");
+    const original = document.getElementById("certificado-original");
+
+    function ajustarImagen() {
+        if (!modal.classList.contains("show") || !imagen.naturalWidth) return;
+
+        const escala = Math.min(
+            1,
+            area.clientWidth / imagen.naturalWidth,
+            area.clientHeight / imagen.naturalHeight
+        );
+        imagen.style.width = `${imagen.naturalWidth * escala}px`;
+        area.scrollLeft = 0;
+        area.scrollTop = 0;
+    }
+
+    modal.addEventListener("show.bs.modal", function (event) {
+        imagen.src = event.relatedTarget.currentSrc;
+        original.href = event.relatedTarget.currentSrc;
+    });
+
+    imagen.addEventListener("load", ajustarImagen);
+    modal.addEventListener("shown.bs.modal", ajustarImagen);
+
+    modal.addEventListener("hidden.bs.modal", function () {
+        imagen.removeAttribute("src");
+        imagen.style.width = "";
+        original.removeAttribute("href");
+    });
+});
 
 // function openPopup() {
 //     var popup = document.getElementById("popup");

@@ -97,7 +97,8 @@ body {
         justify-content: space-between;
         align-items: flex-end;
         padding: 5px;
-        margin: 0;
+        width: 100%;
+        margin: 0 auto;
         /* Restablece el margen en dispositivos de escritorio */
 
     }
@@ -575,6 +576,110 @@ body {
 } */
 
 
+@media (min-width: 1340px) {
+    .contenedor-header .barra {
+        align-items: center;
+        padding: 0 5% 0 8%;
+    }
+
+    .contenedor-header .logo {
+        padding-left: 0;
+    }
+
+    .contenedor-header .logo a {
+        font-size: clamp(36px, 2.5vw, 64px);
+    }
+
+    .contenedor-header .logo a span {
+        font-size: clamp(40px, 2.75vw, 70px);
+    }
+
+    .contenedor-header .navegacion {
+        height: auto;
+        margin: 0;
+        padding: clamp(1rem, 1.8vw, 3rem) 0;
+    }
+
+    .contenedor-header .navegacion a {
+        font-size: clamp(1rem, 1.1vw, 1.75rem);
+        margin-right: clamp(1rem, 1.2vw, 2rem);
+    }
+
+    .contenedor-header .navegacion a:last-child {
+        margin-right: 0;
+    }
+
+    .inicio {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        align-items: start;
+        gap: 6vw;
+        height: auto;
+        min-height: 100vh;
+        padding: clamp(7rem, 8vw, 13rem) 8% clamp(3rem, 4vw, 7rem);
+        overflow: hidden;
+    }
+
+    .inicio .home-content {
+        bottom: auto;
+        right: auto;
+        padding: 1vw 0 0;
+        background-color: transparent;
+    }
+
+    .inicio .home-content h1 {
+        font-size: clamp(4.5rem, 5vw, 8rem);
+        line-height: 1.1;
+        margin-top: 0;
+    }
+
+    .inicio .home-content h3 {
+        font-size: clamp(2.5rem, 2.5vw, 4rem);
+        margin: clamp(1rem, 1.5vw, 2.5rem) 0;
+    }
+
+    .inicio .home-content p {
+        font-size: clamp(1rem, 1.1vw, 1.75rem);
+        margin-bottom: clamp(1rem, 1.1vw, 1.75rem);
+    }
+
+    .inicio .home-img img {
+        bottom: auto;
+        right: auto;
+        width: clamp(402px, 28vw, 700px);
+        max-width: 100%;
+        height: auto;
+        margin: 0;
+    }
+
+    .inicio .social-icons {
+        display: flex;
+        gap: clamp(1.5rem, 2vw, 3.25rem);
+        margin: clamp(1rem, 1.5vw, 2.5rem) 0 clamp(1.8rem, 2vw, 3.25rem);
+    }
+
+    .inicio .social-icons a {
+        flex-shrink: 0;
+        width: clamp(3.5rem, 3.85vw, 6.125rem);
+        height: clamp(3.5rem, 3.85vw, 6.125rem);
+        margin: 0;
+    }
+
+    .inicio .social-icons a i {
+        font-size: clamp(1.5rem, 1.65vw, 2.625rem);
+    }
+
+    .inicio .btn {
+        align-self: flex-start;
+        width: clamp(371px, 25.5vw, 650px);
+        max-width: 100%;
+        margin: 0;
+        padding: 0.5em 1em;
+        font-size: clamp(18px, 1.25vw, 2rem);
+    }
+}
+
 @media screen and (max-width: 968px) and (min-width: 739px) {
     .inicio {
         padding: 30rem 6% 0rem 6rem;
@@ -851,6 +956,8 @@ body {
 
 .sobremi .fila {
     display: flex;
+    max-width: 1300px;
+    margin: 0 auto;
 }
 
 .imagen-container {
@@ -1674,40 +1781,73 @@ body {
 }
 
 
-.modal-dialog {
-    max-width: 90%;
-    /* Ajusta el ancho máximo del modal */
+#carouselExampleIndicators .img-clickable {
+    cursor: zoom-in;
 }
 
-.modal-content {
-    width: 100%;
-    /* Ajusta el ancho del contenido del modal */
-    height: auto;
-    /* Hace que la altura del contenido se ajuste automáticamente */
+#exampleModal .modal-content {
+    height: 100%;
+    background-color: #101416;
+    color: #fff;
 }
 
-.modal-body {
-    display: flex;
+#exampleModal .modal-header {
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid #343a40;
+}
+
+#certificado-original {
+    display: inline-flex;
     justify-content: center;
     align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #1CB698;
+    border-radius: 6px;
+    background-color: #1e2326;
+    color: #fff;
+    font-size: 0.875rem;
+    text-decoration: none;
+    cursor: pointer;
 }
 
-.modal-body img {
+#exampleModal button:focus-visible,
+#exampleModal a:focus-visible {
+    outline: 2px solid #00ffee;
+    outline-offset: 2px;
+}
+
+#exampleModal .btn-close {
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0.75rem;
+}
+
+#certificado-area {
+    display: flex;
+    min-height: 0;
+    overflow: auto;
+    padding: 0;
+    touch-action: pan-x pan-y pinch-zoom;
+    overscroll-behavior: contain;
+}
+
+#modal-image {
+    display: block;
+    flex: none;
     max-width: none;
-    /* Elimina el ancho máximo de la imagen */
-    max-height: 130vh;
-    /* Altura máxima igual al de la ventana */
+    max-height: none;
+    height: auto;
+    margin: auto;
+    user-select: none;
 }
-
-@media only screen and (max-width: 768px) {
-    .modal-body img {
-        max-width: 110%;
-        /* Ajusta el ancho máximo para que ocupe todo el ancho disponible */
-        max-height: 90vh;
-        /* Reduzca la altura máxima para adaptarse mejor a la pantalla del móvil */
-    }
-}
-
 
 
 
