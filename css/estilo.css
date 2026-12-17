@@ -359,6 +359,12 @@ body {
     cursor: default;
 }
 
+.lain-apparition picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
 .lain-apparition img {
     display: block;
     width: 100%;
@@ -378,12 +384,6 @@ body {
         rgba(0, 0, 0, 0.18) 2px 4px
     );
     box-shadow: inset 0 0 12vw #000;
-}
-
-@media (max-aspect-ratio: 1 / 1) {
-    .lain-apparition img {
-        object-fit: contain;
-    }
 }
 
 #contenido-glitch {
