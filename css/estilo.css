@@ -305,6 +305,52 @@ body {
     }
 }
 
+.lain-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.lain-intro-pose {
+    --intro-nudge-x: 0%;
+    --intro-nudge-y: 0%;
+    position: absolute;
+    width: min(420px, 42vh, 62vw);
+    height: auto;
+    object-fit: contain;
+    translate: var(--intro-nudge-x) var(--intro-nudge-y);
+    mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+    filter: drop-shadow(0 0 12px rgba(0, 255, 238, 0.2));
+}
+
+.lain-intro-pose[data-corner="top-left"] {
+    --intro-nudge-x: -19.94%;
+    --intro-nudge-y: -0.72%;
+    top: 0;
+    left: 0;
+}
+
+.lain-intro-pose[data-corner="bottom-right"] {
+    --intro-nudge-x: 12.04%;
+    --intro-nudge-y: 0.72%;
+    right: 0;
+    bottom: 0;
+}
+
+.lain-intro-pose[data-corner="bottom-left"] {
+    --intro-nudge-x: -1.99%;
+    left: 0;
+    bottom: 0;
+}
+
+.lain-intro-pose[data-corner="top-right"] {
+    --intro-nudge-y: -0.8%;
+    top: 0;
+    right: 0;
+}
+
 .lain-apparition {
     position: fixed;
     inset: 0;

@@ -258,6 +258,48 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 
+document.addEventListener("DOMContentLoaded", async function () {
+    const intro = document.getElementById("lain-intro");
+    if (!intro) return;
+
+    const poses = Array.from(intro.querySelectorAll(".lain-intro-pose"));
+
+    try {
+        poses.forEach(image => {
+            image.src = image.dataset.src;
+        });
+        await Promise.all(poses.map(image => image.decode()));
+
+        if (document.hidden) {
+            await new Promise(resolve => {
+                function waitUntilVisible() {
+                    if (document.hidden) return;
+                    document.removeEventListener("visibilitychange", waitUntilVisible);
+                    resolve();
+                }
+                document.addEventListener("visibilitychange", waitUntilVisible);
+            });
+        }
+
+        intro.hidden = false;
+        for (const image of poses) {
+            image.hidden = false;
+            const animation = image.animate([
+                { opacity: 0 },
+                { opacity: 1, offset: 0.1 },
+                { opacity: 1, offset: 0.85 },
+                { opacity: 0 }
+            ], { duration: 450, easing: "ease-out" });
+            await animation.finished;
+            image.hidden = true;
+        }
+    } catch (error) {
+        console.error("No se pudo mostrar la introducción de Lain", error);
+    } finally {
+        intro.hidden = true;
+    }
+});
+
 document.addEventListener("DOMContentLoaded", function () {
     const trigger = document.getElementById("lain-trigger");
     if (!trigger) return;
