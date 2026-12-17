@@ -262,9 +262,12 @@ document.addEventListener("DOMContentLoaded", async function () {
     const intro = document.getElementById("lain-intro");
     if (!intro) return;
 
+    const storageKey = "portfolio-lain-intro-last-day";
     const poses = Array.from(intro.querySelectorAll(".lain-intro-pose"));
 
     try {
+        if (localStorage.getItem(storageKey) === new Date().toDateString()) return;
+
         poses.forEach(image => {
             image.src = image.dataset.src;
         });
@@ -280,6 +283,10 @@ document.addEventListener("DOMContentLoaded", async function () {
                 document.addEventListener("visibilitychange", waitUntilVisible);
             });
         }
+
+        const today = new Date().toDateString();
+        if (localStorage.getItem(storageKey) === today) return;
+        localStorage.setItem(storageKey, today);
 
         intro.hidden = false;
         for (const image of poses) {
