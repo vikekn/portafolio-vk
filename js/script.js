@@ -147,9 +147,9 @@ document.addEventListener("DOMContentLoaded", function () {
 //descargar pdf cv
 function descargarCV(opcion) {
     let link = document.createElement("a");
-    if (opcion === "1") {
+    if (opcion === "1" && document.documentElement.lang !== "en") {
         link.href = "curriculum.html";
-    } else if (opcion === "2") {
+    } else if (opcion === "1" || opcion === "2") {
         link.href = "curriculum-eng.html";
     } else {
         link.href =
@@ -167,7 +167,7 @@ function copiar() {
     navigator.clipboard
         .writeText(texto)
         .then(() => {
-            mensajeCopiado.textContent = "¡Copiado/Copy!";
+            mensajeCopiado.textContent = window.portfolioI18n.text("Copiado");
             mensajeCopiado.style.display = "block"; // Mostrar el mensaje
             setTimeout(function () {
                 mensajeCopiado.style.display = "none"; // Ocultar el mensaje después de un segundo
@@ -192,6 +192,7 @@ function copiar() {
 document.addEventListener("DOMContentLoaded", function () {
     // Agregar event listener para abrir el menú de navegación
     const mobileMenu = document.querySelector(".mobile-menu");
+    if (!mobileMenu) return;
     mobileMenu.addEventListener("click", toggleNavigation);
 
     // Vibración al presionar la imagen del menú móvil
@@ -248,6 +249,7 @@ document.addEventListener("DOMContentLoaded", function () {
 document.addEventListener("DOMContentLoaded", function() {
     var toggleButton = document.getElementById("toggleButton");
     var memeImg = document.getElementById("meme-img");
+    if (!toggleButton || !memeImg) return;
 
     toggleButton.addEventListener("click", function() {
         memeImg.classList.toggle("hidden");

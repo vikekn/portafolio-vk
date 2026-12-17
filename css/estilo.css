@@ -1553,19 +1553,30 @@ body {
 }
 
 .curriculum .fila {
-    display: flex;
-    justify-content: space-between;
+    --timeline-gap: 3rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--timeline-gap);
+}
+
+.curriculum .fila::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background-color: #1CB698;
 }
 
 .curriculum .fila .col {
-    width: 100%;
-    /* Cambia el ancho a 100% para que ocupe todo el espacio disponible */
+    min-width: 0;
     display: flex;
-    /* Cambia el display a flex para alinear los elementos */
-    align-items: center;
-    /* Centra verticalmente los elementos dentro de la columna */
-    flex-wrap: wrap;
-    /* Permite que los elementos se envuelvan si no caben en una sola línea */
+    flex-direction: column;
+    gap: 20px;
 }
 
 
@@ -1575,22 +1586,16 @@ body {
 .curriculum .fila .col h3 {
     font-size: 28px;
     font-family: 'Righteous';
-    margin-bottom: 25px;
     padding: 1rem;
-    margin: auto;
-}
-
-.curriculum .fila .izquierda {
-    border-right: 2px solid #252A2E;
-}
-
-.curriculum .fila .derecha {
-    border-left: 2px solid #252A2E;
+    margin: 0;
+    text-align: center;
 }
 
 .curriculum .fila .item {
     padding: 25px;
-    margin-bottom: 30px;
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
     background-color: #252A2E;
     position: relative;
 }
@@ -1624,21 +1629,19 @@ body {
 
 .curriculum .fila .izq {
     border-right: 2px solid #1CB698;
-    margin-right: 20px;
 }
 
 .curriculum .fila .der {
     border-left: 2px solid #1CB698;
-    margin-left: 20px;
 }
 
 .curriculum .fila .item .conectori {
     height: 2px;
     background-color: #1CB698;
-    width: 47px;
+    width: calc(var(--timeline-gap) / 2 + 2px);
     position: absolute;
-    top: 50%;
-    right: -47px;
+    top: 2rem;
+    right: calc(-1 * (var(--timeline-gap) / 2 + 2px));
     z-index: 5;
 }
 
@@ -1648,18 +1651,18 @@ body {
     width: 10px;
     border-radius: 50%;
     background-color: #1CB698;
-    float: right;
-    position: relative;
-    bottom: 4px;
+    position: absolute;
+    top: -4px;
+    right: -5px;
 }
 
 .curriculum .fila .item .conectord {
     height: 2px;
     background-color: #1CB698;
-    width: 47px;
+    width: calc(var(--timeline-gap) / 2 + 2px);
     position: absolute;
-    top: 50%;
-    left: -47px;
+    top: 2rem;
+    left: calc(-1 * (var(--timeline-gap) / 2 + 2px));
     z-index: 5;
 }
 
@@ -1669,9 +1672,9 @@ body {
     width: 10px;
     border-radius: 50%;
     background-color: #1CB698;
-    float: left;
-    position: relative;
-    bottom: 4px;
+    position: absolute;
+    top: -4px;
+    left: -5px;
 }
 
 .tabla {
@@ -2212,15 +2215,40 @@ footer .arriba {
     }
 
     .curriculum .fila {
-        display: block;
+        --timeline-gap: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        padding-left: var(--timeline-gap);
+    }
+
+    .curriculum .fila::before {
+        left: 0;
+        transform: none;
     }
 
     .curriculum .fila .col {
-        width: 90%;
+        width: 100%;
     }
 
     .curriculum .fila .derecha {
-        margin-left: 20px;
+        margin-left: 0;
+    }
+
+    .curriculum .fila .izq {
+        border-right: 0;
+        border-left: 2px solid #1CB698;
+    }
+
+    .curriculum .fila .item .conectori,
+    .curriculum .fila .item .conectord {
+        width: calc(var(--timeline-gap) + 2px);
+        left: calc(-1 * (var(--timeline-gap) + 2px));
+        right: auto;
+    }
+
+    .curriculum .fila .item .conectori .circuloi {
+        left: -5px;
+        right: auto;
     }
 
     .portfolio .galeria {

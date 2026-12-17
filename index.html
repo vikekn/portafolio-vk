@@ -21,6 +21,9 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
+    <link rel="stylesheet" href="css/i18n.css">
+    <script src="js/translations-en.js" defer></script>
+    <script src="js/i18n.js" defer></script>
 </head>
 
 <body>
@@ -53,14 +56,11 @@
 
 
                         <a href="#contacto">CONTACTO</a>
-                        <!-- <button >Mostrar/Ocultar Traducción</button> -->
 
-                        <a style="color: aliceblue;" id="toggleTranslate">LANGUAGE EN</a>
+
+                        <a href="index-en" class="excluir-activo" data-language-switch>English</a>
                     </nav>
 
-                </div>
-                <div id="translateContainer" style="display:none;">
-                    <div id="google_translate_element"></div>
                 </div>
             </div>
         </div>
@@ -764,7 +764,7 @@
                         </p>
                         <p>También realicé trabajos Presenciales en mi localidad:
 
-                            <span>Proyecto 1:</span>Web para tienda de insumos escolares y fotocopiadora
+                            <span>Proyecto 1:</span> Web para tienda de insumos escolares y fotocopiadora
                             Este sitio fue diseñado utilizando mi propia plantilla de portafolio, adaptándola
                             completamente a las necesidades del cliente. Implementé un diseño responsivo y optimizado
                             para la experiencia de los usuarios..
@@ -1224,7 +1224,7 @@
                         <img src="img/p19.webp" alt="">
                         <div class="overlay">
                             <h3>Distribuidora El Faro Mayorista</h3>
-                            <p>Frontend/Backend PHP</p>
+                            <p>Frontend/Backend PHP Laravel</p>
                             <p>JavaScript</p>
                         </div>
                     </a>
@@ -1235,7 +1235,7 @@
                         <img src="img/p20.webp" alt="">
                         <div class="overlay">
                             <h3>Distribuidora Don Cesar</h3>
-                            <p>Frontend/Backend PHP</p>
+                            <p>Frontend/Backend PHP Laravel</p>
                             <p>JavaScript</p>
                         </div>
                     </a>
@@ -1481,26 +1481,6 @@
                 if (toBlink) {
                     new TxtBlink(elements[i], JSON.parse(toBlink), period);
                 }
-            }
-        });
-    </script>
-
-    <script type="text/javascript">
-        function googleTranslateElementInit() {
-            new google.translate.TranslateElement({ pageLanguage: 'es', includedLanguages: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
-        }
-    </script>
-
-    <script type="text/javascript"
-        src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
-    <script>
-        document.getElementById('toggleTranslate').addEventListener('click', function () {
-            var translateContainer = document.getElementById('translateContainer');
-            if (translateContainer.style.display === "none" || !translateContainer.style.display) {
-                translateContainer.style.display = "block";
-            } else {
-                translateContainer.style.display = "none";
             }
         });
     </script>

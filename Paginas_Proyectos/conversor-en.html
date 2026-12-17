@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details</title>
+    <link rel="stylesheet" href="../bootstrap-5.3.3-dist/css/bootstrap.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css" integrity="sha512-1sCRPdkRXhBV2PBLUdRb4tMg1w2YPf37qatUFeS7zlBy7jJI8Lf4VHwWfZZfpXtYSLy85pkm9GaYVYMfw5BC1A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" type="image/webp" sizes="16x16" href="img/icon.webp">
+
+    <link rel="stylesheet" href="../css/i18n.css">
+    <script src="../js/translations-en.js" defer></script>
+    <script src="../js/i18n.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1>File Converter</h1>
+        <a href="../index-en.html#portfolio" class="btn-back">←Back to Portfolio</a>
+        <a href="conversor.html" class="botn-trad" data-language-switch>Español</a>
+    </header>
+    <main>
+        <section id="contenido-principal">
+            <div class="left-column">
+                <section id="tecnologias">
+                    <h2>Technologies Used</h2>
+                    <div class="technologies">
+                        <span class="tech"><img width="48" height="48" src="https://img.icons8.com/color/48/python--v1.png" alt="python--v1" /></span>
+
+                    </div>
+                </section>
+            </div>
+            <div class="center-column">
+                <section id="imagenes">
+                    <h2>Project Images</h2>
+                    <div class="image-grid">
+                        <img src="img/conversor1.png" class="img-clickable" alt="Image 1">
+                        <img src="img/conversor2.png" class="img-clickable" alt="Image 2">
+                        <img src="img/conversor3.png" class="img-clickable" alt="Image 3">
+
+
+
+
+
+                        <!-- Añade más imágenes hasta completar el 3x3 -->
+                    </div>
+
+                </section>
+            </div>
+            <div class="right-column">
+                <section id="breve-explicacion">
+                    <h2>Brief Overview</h2>
+                    <p>A small file converter for changing video and image formats.
+                    </p>
+                </section>
+            </div>
+        </section>
+        <section id="videos" class="videos">
+            <h2>Project Video</h2>
+            <div class="video-container">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/Ev4Qx5U6ylg?si=nfjW3gfHsuzQ423b" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </section>
+        <section id="detalles-proyecto">
+            <div class="contenedor">
+                <h2>File Converter</h2>
+
+                <p>
+                    This multimedia file converter was developed in Python. It uses
+                    <strong>ffmpeg</strong> to convert videos and extract audio, providing flexibility when managing multimedia files. For image conversion, it uses
+                    <strong>PIL (Pillow)</strong>, which supports several image formats and high-quality conversion options. The graphical user interface is built with
+                    <strong>tkinter</strong>, providing a friendly visual experience. Supported formats include MP4, AVI, MOV, MKV, FLV and WMV for videos; JPG, JPEG, PNG, GIF, BMP, TIFF, WebP and ICO for images; and MP3, WAV, AAC, FLAC, OGG and WMA for audio. Users can select a file, choose an output format and start the conversion through an intuitive interface. Dialog boxes report successful conversions or errors.
+                </p>
+
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Incluye Bootstrap y el script principal -->
+    <script src="scripts.js"></script>
+    <script src="../bootstrap-5.3.3-dist/js/bootstrap.js"></script>
+</body>
+
+</html>

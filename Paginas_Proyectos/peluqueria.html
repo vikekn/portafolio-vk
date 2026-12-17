@@ -12,16 +12,16 @@
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="icon" type="image/webp" sizes="16x16" href="img/icon.webp">
 
+    <link rel="stylesheet" href="../css/i18n.css">
+    <script src="../js/translations-en.js" defer></script>
+    <script src="../js/i18n.js" defer></script>
 </head>
 
 <body>
     <header>
         <h1>Peluquería</h1>
         <a href="../index.html#portfolio" class="btn-back">←Volver al Portafolio</a>
-        <button id="toggleTranslate" class="botn-trad">Language EN</button>
-        <div id="translateContainer" style="display:none;">
-            <div id="google_translate_element"></div>
-        </div>
+        <a href="peluqueria-en.html" class="botn-trad" data-language-switch>English</a>
     </header>
     <main>
         <section id="contenido-principal">
@@ -57,33 +57,6 @@
                         <img src="img/peluqueria7.png" class="img-clickable" alt="Imagen 7">
 
                         <!-- Añade más imágenes hasta completar el 3x3 -->
-                    </div>
-
-                    <!-- Modal -->
-                    <div class="modal fade" id="exampleModal" tabindex="-1" aria-hidden="true">
-                        <div class="modal-dialog modal-dialog-centered modal-xl">
-                            <div class="modal-content">
-                                <div class="modal-body p-0">
-                                    <div id="projectCarousel" class="carousel slide" data-bs-ride="false"
-                                        data-bs-interval="false">
-                                        <div class="carousel-indicators"></div>
-                                        <div class="carousel-inner"></div>
-
-                                        <button class="carousel-control-prev" type="button"
-                                            data-bs-target="#projectCarousel" data-bs-slide="prev">
-                                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                            <span class="visually-hidden">Anterior</span>
-                                        </button>
-
-                                        <button class="carousel-control-next" type="button"
-                                            data-bs-target="#projectCarousel" data-bs-slide="next">
-                                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                            <span class="visually-hidden">Siguiente</span>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
 
                 </section>
@@ -132,25 +105,6 @@
     <!-- Incluye Bootstrap y el script principal -->
     <script src="scripts.js"></script>
     <script src="../bootstrap-5.3.3-dist/js/bootstrap.js"></script>
-    <script type="text/javascript">
-        function googleTranslateElementInit() {
-            new google.translate.TranslateElement({ pageLanguage: 'es', includedLanguages: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
-        }
-    </script>
-
-    <script type="text/javascript"
-        src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
-    <script>
-        document.getElementById('toggleTranslate').addEventListener('click', function () {
-            var translateContainer = document.getElementById('translateContainer');
-            if (translateContainer.style.display === "none" || !translateContainer.style.display) {
-                translateContainer.style.display = "block";
-            } else {
-                translateContainer.style.display = "none";
-            }
-        });
-    </script>
 </body>
 
 </html>

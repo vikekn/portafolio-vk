@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
     initSmoothScroll();
+    initGalleryPreview();
     initGalleryModalCarousel();
 });
 
@@ -21,66 +22,144 @@ function initSmoothScroll() {
     });
 }
 
+function initGalleryPreview() {
+    const grid = document.querySelector('.image-grid');
+    if (!grid || grid.children.length <= 6) return;
+
+    const images = Array.from(grid.children);
+    const button = document.createElement('button');
+    let expanded = false;
+
+    grid.id = 'projectImages';
+    button.type = 'button';
+    button.className = 'botn';
+    button.setAttribute('aria-controls', grid.id);
+    grid.after(button);
+
+    function updatePreview() {
+        images.forEach((image, index) => {
+            image.hidden = !expanded && index >= 6;
+        });
+        button.textContent = window.portfolioI18n.text(expanded ? 'Mostrar menos' : 'Mostrar más');
+        button.setAttribute('aria-expanded', String(expanded));
+    }
+
+    button.addEventListener('click', function () {
+        expanded = !expanded;
+        updatePreview();
+        if (!expanded) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    updatePreview();
+}
+
 function initGalleryModalCarousel() {
     const thumbnails = Array.from(document.querySelectorAll('.img-clickable'));
     if (thumbnails.length === 0) return;
 
-    const modalEl = document.getElementById('exampleModal');
-    const carouselEl = document.getElementById('projectCarousel');
+    const modalEl = document.createElement('div');
+    modalEl.id = 'exampleModal';
+    modalEl.className = 'modal fade';
+    modalEl.tabIndex = -1;
+    modalEl.setAttribute('aria-labelledby', 'projectGalleryTitle');
+    modalEl.setAttribute('aria-hidden', 'true');
+    modalEl.innerHTML = `
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="projectGalleryTitle" class="visually-hidden">${window.portfolioI18n.text('Imágenes del proyecto')}</h2>
+                    <a id="projectOriginal" target="_blank" rel="noopener noreferrer">${window.portfolioI18n.text('Abrir original')}</a>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="${window.portfolioI18n.text('Cerrar')}"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="projectCarousel" class="carousel" tabindex="0">
+                        <div class="carousel-inner"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="gallery-control" data-bs-target="#projectCarousel" data-bs-slide="prev">${window.portfolioI18n.text('Anterior')}</button>
+                    <span id="projectImagePosition" aria-live="polite"></span>
+                    <button type="button" class="gallery-control" data-bs-target="#projectCarousel" data-bs-slide="next">${window.portfolioI18n.text('Siguiente')}</button>
+                </div>
+            </div>
+        </div>`;
+    document.body.appendChild(modalEl);
 
-    if (!modalEl || !carouselEl) return;
-
+    const carouselEl = modalEl.querySelector('#projectCarousel');
     const innerEl = carouselEl.querySelector('.carousel-inner');
-    const indicatorsEl = carouselEl.querySelector('.carousel-indicators');
+    const original = modalEl.querySelector('#projectOriginal');
+    const position = modalEl.querySelector('#projectImagePosition');
 
-    if (!innerEl || !indicatorsEl) return;
+    function updateActiveImage() {
+        const item = innerEl.querySelector('.carousel-item.active');
+        const image = item.querySelector('img');
+        const index = Array.from(innerEl.children).indexOf(item);
 
-    // Armo el carrusel usando las mismas imágenes del grid (así no duplico el listado)
-    innerEl.innerHTML = '';
-    indicatorsEl.innerHTML = '';
+        original.href = image.src;
+        position.textContent = `${index + 1} / ${thumbnails.length}`;
+
+        if (!modalEl.classList.contains('show') || !image.naturalWidth) return;
+
+        const scale = Math.min(
+            1,
+            carouselEl.clientWidth / image.naturalWidth,
+            carouselEl.clientHeight / image.naturalHeight
+        );
+        image.style.width = `${image.naturalWidth * scale}px`;
+        item.scrollTo({ left: 0, top: 0, behavior: 'instant' });
+    }
 
     thumbnails.forEach(function (img, idx) {
-        const src = img.getAttribute('src');
-        const alt = img.getAttribute('alt') || ('Imagen ' + (idx + 1));
-
-        const indicator = document.createElement('button');
-        indicator.type = 'button';
-        indicator.setAttribute('data-bs-target', '#projectCarousel');
-        indicator.setAttribute('data-bs-slide-to', String(idx));
-        indicator.setAttribute('aria-label', 'Ir a la imagen ' + (idx + 1));
-        if (idx === 0) {
-            indicator.classList.add('active');
-            indicator.setAttribute('aria-current', 'true');
-        }
-        indicatorsEl.appendChild(indicator);
-
         const item = document.createElement('div');
         item.className = 'carousel-item' + (idx === 0 ? ' active' : '');
 
-        const slideImg = document.createElement('img');
-        slideImg.src = src;
-        slideImg.alt = alt;
-        slideImg.className = 'd-block';
+        const frame = document.createElement('div');
+        frame.className = 'project-image-frame';
 
-        item.appendChild(slideImg);
+        const slideImg = document.createElement('img');
+        slideImg.src = img.src;
+        slideImg.alt = img.alt;
+        slideImg.draggable = false;
+        slideImg.addEventListener('load', function () {
+            if (item.classList.contains('active')) updateActiveImage();
+        });
+
+        frame.appendChild(slideImg);
+        item.appendChild(frame);
         innerEl.appendChild(item);
+
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-haspopup', 'dialog');
+        img.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                img.click();
+            }
+        });
     });
 
     const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
     const carousel = bootstrap.Carousel.getOrCreateInstance(carouselEl, {
         interval: false,
         ride: false,
-        touch: true,
+        touch: false,
         keyboard: true,
         wrap: true
     });
 
     thumbnails.forEach(function (img, idx) {
         img.addEventListener('click', function () {
-            modal.show();
             carousel.to(idx);
+            modal.show(img);
         });
     });
+
+    modalEl.addEventListener('shown.bs.modal', function () {
+        updateActiveImage();
+        carouselEl.focus({ preventScroll: true });
+    });
+    carouselEl.addEventListener('slid.bs.carousel', updateActiveImage);
 
     modalEl.addEventListener('hidden.bs.modal', function () {
         carousel.pause();
